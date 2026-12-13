@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>HOTBeatz — Your Music. Your Vibe.</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+<!-- HOTBeatz Custom Modal -->
+<div class="modal-overlay" id="appModal">
+  <div class="modal-box">
+
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      ×
+    </button>
+
+    <div class="modal-icon" id="modalIcon">♫</div>
+
+    <h2 id="modalTitle">Create a playlist</h2>
+
+    <p id="modalMessage">
+      Give your music collection a name.
+    </p>
+
+    <input
+      type="text"
+      id="modalInput"
+      class="modal-input"
+      placeholder="Enter playlist name"
+      maxlength="40"
+    >
+
+    <div id="modalOptions" class="modal-options"></div>
+
+    <div class="modal-actions">
+      <button class="modal-cancel" id="modalCancel">
+        Cancel
+      </button>
+
+      <button class="modal-confirm" id="modalConfirm">
+        Continue
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- HOTBeatz Toast Notification -->
+<div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.7/jsmediatags.min.js"></script>
+<script src="script.js" defer></script>
+</head>
+
+<body>
+  
+  <div class="app">
+    
+    <aside class="sidebar">
+      <a href="#" class="logo">
+        <span class="logo-icon">♫</span>
+        HOT<span>Beatz</span>
+      </a>
+      
+      <div class="nav-section">
+        <p class="nav-heading">MENU</p>
+        <button class="nav-link active" data-view="home">
+          <span>⌂</span> Home
+        </button>
+        <button class="nav-link" data-view="discover">
+          <span>◉</span> Discover
+        </button>
+        <button class="nav-link" data-view="library">
+          <span>▤</span> My Library
+        </button>
+        <button class="nav-link" data-view="favorites">
+          <span>♡</span> Favourites
+        </button>
+      </div>
+      
+      <div class="nav-section">
+        <p class="nav-heading">YOUR COLLECTION</p>
+        <button class="nav-link" data-view="playlists">
+          <span>▧</span> Playlists
+        </button>
+        <button class="nav-link" id="createPlaylist">
+          <span>＋</span> Create playlist
+        </button>
+      </div>
+      
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span>♫</span>
+          <p>Your music.<br><strong>Your vibe.</strong></p>
+        </div>
+      </div>
+    </aside>
+    
+    <main class="main-content">
+      
+      <header class="topbar">
+        <div class="mobile-brand">♫ HOTBeatz</div>
+        
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="searchInput" placeholder="Search your music...">
+        </div>
+        
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme">☼</button>
+          <button class="profile-button">HB</button>
+        </div>
+      </header>
+      
+      <section class="page-content">
+        <!-- =================================
+     HOTBeatz PAGE VIEWS
+================================== -->
+
+<!-- HOME VIEW -->
+<div class="app-view active" id="homeView">
+        
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL MUSIC SPACE</p>
+            <h1 id="greeting">Feel the music.</h1>
+            <p class="subtext">Your favourite sounds, all in one place.</p>
+          </div>
+          <button class="primary-button" id="importButton">
+            <span>＋</span> Add music
+          </button>
+          <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+        </div>
+        
+        <section class="featured-section">
+          <div class="featured-card">
+            <div class="featured-info">
+              <span class="featured-label">WELCOME TO HOTBEATZ</span>
+              <h2>Every beat<br>has a feeling.</h2>
+              <p>Bring your music collection to life.</p>
+              <button class="featured-button" id="featuredButton">
+                Explore your music <span>→</span>
+              </button>
+            </div>
+            <div class="featured-art">
+              <div class="art-circle circle-one"></div>
+              <div class="art-circle circle-two"></div>
+              <div class="art-symbol">♫</div>
+            </div>
+          </div>
+        </section>
+        <!-- Recently Played Section -->
+<section class="music-section">
+  <div class="section-heading">
+    <div>
+      <h2>Recently Played</h2>
+      <p>Your music, right where you left it.</p>
+    </div>
+  </div>
+
+  <div class="song-list" id="recentlyPlayedList">
+    <div class="empty-message">
+      Your recently played songs will appear here.
+    </div>
+  </div>
+</section>
+        
+        <section class="music-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">YOUR COLLECTION</p>
+              <h2>Recently added</h2>
+            </div>
+            <button class="text-button" data-view="library">View library →</button>
+          </div>
+          
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">♫</div>
+            <h3>Your music starts here</h3>
+            <p>Add songs from your device to build your personal library.</p>
+            <button class="secondary-button" id="emptyImport">
+              Add your first song
+            </button>
+          </div>
+          
+          <div class="song-list" id="songList"></div>
+        </section>
+        
+        <section class="music-section">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">MADE FOR YOU</p>
+              <h2>Your listening space</h2>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">♫</div>
+            <div>
+              <h3>A library that's yours.</h3>
+              <p>Import your favourite songs and enjoy them whenever you want.</p>
+            </div>
+          </div>
+        </section>
+        </div>
+<!-- END HOME VIEW -->
+
+
+
+<!-- DISCOVER VIEW -->
+<div class="app-view" id="discoverView">
+
+  <div class="discover-heading">
+    <div>
+      <p class="eyebrow">EXPLORE YOUR COLLECTION</p>
+      <h1>Discover</h1>
+      <p class="subtext">Find something you'll love listening to.</p>
+    </div>
+    <div class="discover-heading-icon">♫</div>
+  </div>
+
+  <div class="discover-search">
+    <span>⌕</span>
+    <input
+      type="search"
+      id="discoverSearch"
+      placeholder="Search songs or artists..."
+    >
+  </div>
+
+  <section class="discover-section">
+    <div class="discover-section-heading">
+      <div>
+        <p class="eyebrow">FRESH FROM YOUR DEVICE</p>
+        <h2>Recently Added</h2>
+      </div>
+    </div>
+    <div class="discover-recent-grid" id="discoverRecent">
+      <p class="discover-empty">Your recently imported songs will appear here.</p>
+    </div>
+  </section>
+
+  <section class="discover-section">
+    <div class="discover-section-heading">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL COLLECTION</p>
+        <h2>Browse Music</h2>
+      </div>
+    </div>
+
+    <div class="discover-tabs">
+      <button class="discover-tab active" data-discover-tab="all">All Songs</button>
+      <button class="discover-tab" data-discover-tab="artists">Artists</button>
+    </div>
+
+    <div id="discoverAllSongs" class="discover-song-list"></div>
+    <div id="discoverArtists" class="discover-artist-grid" hidden></div>
+  </section>
+
+  <section class="discover-section">
+    <div class="discover-section-heading">
+      <div>
+        <p class="eyebrow">YOUR LISTENING HABITS</p>
+        <h2>Explore Your Artists</h2>
+      </div>
+    </div>
+    <div class="discover-artist-grid" id="discoverArtistHighlights"></div>
+  </section>
+
+</div>
+<!-- END DISCOVER VIEW -->
+
+
+<!-- LIBRARY VIEW -->
+<div class="app-view" id="libraryView">
+  <p class="eyebrow">YOUR MUSIC COLLECTION</p>
+  <h1>My Library</h1>
+  <p class="subtext">All your imported songs in one place.</p>
+
+  <div class="song-list" id="librarySongList"></div>
+  <!-- Message shown when no playlist is selected -->
+<div id="playlistMessage"></div>
+</div>
+
+
+<!-- FAVOURITES VIEW -->
+<div class="app-view" id="favoritesView">
+  <p class="eyebrow">YOUR MOST LOVED MUSIC</p>
+  <h1>Favourites</h1>
+  <p class="subtext">The songs you love listening to.</p>
+
+  <div class="song-list" id="favoriteSongList"></div>
+</div>
+
+
+
+<!-- PLAYLISTS VIEW -->
+<div class="app-view" id="playlistsView">
+  <p class="eyebrow">YOUR COLLECTION</p>
+  <h1>Playlists</h1>
+  <p class="subtext">Your personal music collections.</p>
+
+  <button class="primary-button" id="newPlaylistButton">
+    + Create playlist
+  </button>
+
+  <div id="playlistContainer" class="playlist-grid"></div>
+
+  <div id="playlistDetail" class="playlist-detail" hidden>
+    <button id="backToPlaylists" class="playlist-back-button">
+      ← Back to playlists
+    </button>
+
+    <h2 id="playlistTitle">Playlist</h2>
+    <div id="playlistSongs"></div>
+  </div>
+</div>
+
+        
+      </section>
+    </main>
+    
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-link active" data-view="home">
+        <span>⌂</span>
+        <small>Home</small>
+      </button>
+
+      <button class="mobile-nav-link" data-view="discover">
+        <span>◉</span>
+        <small>Discover</small>
+      </button>
+
+      <button class="mobile-nav-link" data-view="library">
+        <span>▤</span>
+        <small>Library</small>
+      </button>
+
+      <button class="mobile-nav-link" data-view="favorites">
+        <span>♡</span>
+        <small>Favourites</small>
+      </button>
+
+      <button class="mobile-nav-link" data-view="playlists">
+        <span>▧</span>
+        <small>Playlists</small>
+      </button>
+    </nav>
+
+<footer class="player" id="musicPlayer">
+  <button class="player-close" id="closePlayer" aria-label="Close player">×</button>
+
+  <div class="now-playing">
+    <div class="track-art" id="playerArt">♫</div>
+    <div class="track-details">
+      <h4 id="playerTitle">No song selected</h4>
+      <p id="playerArtist">Choose music to get started</p>
+    </div>
+    <button class="like-button" id="likeButton" aria-label="Favourite song">♡</button>
+  </div>
+
+  <div class="player-controls">
+    <div class="control-buttons">
+      <button class="control-button" id="shuffleButton" aria-label="Shuffle">⤨</button>
+      <button class="control-button" id="previousButton" aria-label="Previous">|◀</button>
+      <button class="play-button" id="playButton" aria-label="Play">▶</button>
+      <button class="control-button" id="nextButton" aria-label="Next">▶|</button>
+      <button class="control-button" id="repeatButton" aria-label="Repeat">↻</button>
+      
+<button id="queueToggleButton" class="queue-toggle-button" aria-label="Open queue">
+  ☷
+  <span>Queue</span>
+</button>
+
+    </div>
+
+    <div class="progress-container">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progressBar" min="0" max="100" value="0">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="volume-control">
+    <span>♫</span>
+    <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.7">
+  </div>
+  <!-- QUEUE PANEL -->
+<div class="queue-panel" id="queuePanel">
+  <div class="queue-header">
+    <h3>Up Next</h3>
+    <button id="closeQueueButton" aria-label="Close queue">×</button>
+  </div>
+
+  <div class="queue-current">
+    <p>NOW PLAYING</p>
+    <h4 id="queueCurrentSong">No song playing</h4>
+  </div>
+
+  <div class="queue-list" id="queueSongList"></div>
+
+  <button id="clearQueueButton" class="clear-queue-button">
+    Clear Queue
+  </button>
+</div>
+
+  <audio id="audioPlayer"></audio>
+</footer>
+
+<!-- QUEUE PANEL -->
+<div id="queuePanel" class="queue-panel">
+  <div class="queue-header">
+    <div>
+      <p class="eyebrow">YOUR LISTENING SESSION</p>
+      <h3>Playing Queue</h3>
+    </div>
+    <button id="closeQueueButton" aria-label="Close queue">×</button>
+  </div>
+
+  <div class="queue-current">
+    <p class="queue-label">NOW PLAYING</p>
+    <div id="queueCurrentSong">No song playing</div>
+  </div>
+
+  <div class="queue-upcoming-header">
+    <h4>Up Next</h4>
+    <button id="clearQueueButton">Clear queue</button>
+  </div>
+
+  <div id="queueSongList" class="queue-song-list">
+    <p class="subtext">Your queue is empty.</p>
+  </div>
+</div>
+<!-- END QUEUE PANEL -->
+
+
+  </div>
+  
+</body>
+
+</html>
